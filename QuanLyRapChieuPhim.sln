@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RapChieuPhim.View", "RapChieuPhim.View\RapChieuPhim.View.csproj", "{2E628C85-43D7-5832-BFFA-90A61DED58C0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RapChieuPhim.Business", "RapChieuPhim.Business\RapChieuPhim.Business.csproj", "{11D87D81-26A9-530B-9E55-9484A2D8993F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RapChieuPhim.DAL", "RapChieuPhim.DAL\RapChieuPhim.DAL.csproj", "{44A24319-1DBC-5787-9663-13C848A7F815}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2E628C85-43D7-5832-BFFA-90A61DED58C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2E628C85-43D7-5832-BFFA-90A61DED58C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2E628C85-43D7-5832-BFFA-90A61DED58C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2E628C85-43D7-5832-BFFA-90A61DED58C0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{11D87D81-26A9-530B-9E55-9484A2D8993F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{11D87D81-26A9-530B-9E55-9484A2D8993F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{11D87D81-26A9-530B-9E55-9484A2D8993F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{11D87D81-26A9-530B-9E55-9484A2D8993F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{44A24319-1DBC-5787-9663-13C848A7F815}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{44A24319-1DBC-5787-9663-13C848A7F815}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{44A24319-1DBC-5787-9663-13C848A7F815}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{44A24319-1DBC-5787-9663-13C848A7F815}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
