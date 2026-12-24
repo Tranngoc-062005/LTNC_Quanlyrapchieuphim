@@ -119,6 +119,7 @@ partial class UcLichChieu
         cboPhim.Margin = new Padding(3, 5, 12, 3);
         cboPhim.ValueMember = "Id";
         cboPhim.Width = 270;
+        cboPhim.DisplayMember = "TenPhim";
         cboPhim.Name = "cboPhim";
         // lblPhong
         lblPhong.AutoSize = true;
@@ -250,6 +251,7 @@ partial class UcLichChieu
         dgvLich.AutoGenerateColumns = false;
         dgvLich.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvLich.BackgroundColor = Color.White;
+        dgvLich.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         dgvLich.Dock = DockStyle.Fill;
         dgvLich.MultiSelect = false;
         dgvLich.ReadOnly = true;

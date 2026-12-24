@@ -85,7 +85,7 @@ partial class FrmChinh
         Controls.Add(pnlTieuDe);
         Controls.Add(lblTrangThai);
         Font = new Font("Segoe UI", 10F);
-        MinimumSize = new Size(820, 500);
+        MinimumSize = new Size(920, 500);
         Name = "FrmChinh";
         StartPosition = FormStartPosition.CenterScreen;
         Text = "Quản lý rạp chiếu phim";

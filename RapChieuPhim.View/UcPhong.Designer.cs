@@ -219,6 +219,7 @@ partial class UcPhong
         dgvPhong.AutoGenerateColumns = false;
         dgvPhong.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvPhong.BackgroundColor = Color.White;
+        dgvPhong.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         dgvPhong.Dock = DockStyle.Fill;
         dgvPhong.MultiSelect = false;
         dgvPhong.ReadOnly = true;
