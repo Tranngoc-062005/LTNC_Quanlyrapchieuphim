@@ -40,11 +40,12 @@ Start-Sleep 3
 $k=0
 $ds = @(
  @('RapChieuPhim.Entities\Phim.cs','using System',0), @('RapChieuPhim.DAL\PhimDal.cs','using Micro',0),
- @('RapChieuPhim.Business\QuayVeService.cs','public async Task GhiNhanVeAsync',0), @('RapChieuPhim.Business\QuayVeService.cs','if (thaoTac == ThaoTacVe.HuyDat)',0),
- @('RapChieuPhim.View\Program.cs','var services',3), @('RapChieuPhim.View\UcPhim.cs','private void btnSua_Click',0),
- @('RapChieuPhim.View\UcLichChieu.cs','private void btnSua_Click',0), @('RapChieuPhim.View\UcDoanhThu.cs','protected override async Task TaiDuLieuAsync',0),
- @('RapChieuPhim.View\UcPhong.cs','private async void btnLuu_Click',0), @('RapChieuPhim.View\FrmQuayVe.cs','private void HienThiGhe()',0),
- @('RapChieuPhim.View\FrmQuayVe.cs','if (thaoTac == ThaoTacVe.Ban ||',3))
+ @('RapChieuPhim.Business\QuayVeService.cs','public async Task GhiNhanVeAsync',2), @('RapChieuPhim.Business\QuayVeService.cs','if (thaoTac == ThaoTacVe.HuyDat)',1),
+ @('RapChieuPhim.View\Program.cs','var services',1), @('RapChieuPhim.View\UcPhim.cs','private void btnSua_Click',1),
+ @('RapChieuPhim.View\UcLichChieu.cs','private void btnSua_Click',1), @('RapChieuPhim.View\UcDoanhThu.cs','protected override async Task TaiDuLieuAsync',1),
+ @('RapChieuPhim.View\UcPhong.cs','private async void btnLuu_Click',1), @('RapChieuPhim.View\FrmQuayVe.cs','private void HienThiGhe()',1),
+ @('RapChieuPhim.View\FrmQuayVe.cs','if (thaoTac == ThaoTacVe.Ban ||',1),
+ @('RapChieuPhim.Business\XuLyChuoi.cs','namespace',0), @('RapChieuPhim.Business\DoanhThuService.cs','public async Task<List<DongDoanhThu>>',1), @('RapChieuPhim.Business\KiemTraDuLieu.cs','internal static class',2))
 function Mo($d) {
   $w=$dte.ItemOperations.OpenFile("$src\$($d[0])",'{7651A703-06E5-11D1-8EBD-00A0C90F26EA}'); $w.Activate(); Start-Sleep 4
   $dong=1; $i=0; foreach($l in [IO.File]::ReadAllLines("$src\$($d[0])")) { $i++; if($l.Contains($d[1])) { $dong=$i; break } }

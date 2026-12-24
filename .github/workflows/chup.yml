@@ -16,4 +16,19 @@ jobs:
         shell: bash
         run: |
           git config user.name ci; git config user.email ci@localhost
-          git add -f vs; git commit -m "vs [skip ci]"; git push origin HEAD:refs/heads/tmp/chup-giao-dien
+          git add -f vs; git commit -m "vs [skip ci]"; git pull --rebase origin tmp/chup-giao-dien; git push origin HEAD:refs/heads/tmp/chup-giao-dien
+  ui:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: {dotnet-version: 10.0.x}
+      - shell: bash
+        run: |
+          mkdir -p anh; sqllocaldb start MSSQLLocalDB || true
+          set -o pipefail; ok=0
+          timeout 300 dotnet run --project ChupThu 2>&1 | tee anh/ui.txt || ok=1
+          git config user.name ci; git config user.email ci@localhost
+          git add -f anh; git commit -m "anh [skip ci]"; git pull --rebase origin tmp/chup-giao-dien; git push origin HEAD:refs/heads/tmp/chup-giao-dien
+          exit $ok
