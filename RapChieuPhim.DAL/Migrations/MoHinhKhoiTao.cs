@@ -11,7 +11,7 @@ internal static class MoHinhKhoiTao
             .HasAnnotation("Relational:MaxIdentifierLength", 128);
         SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-        modelBuilder.Entity("RapChieuPhim.DAL.Entities.Phim", b =>
+        modelBuilder.Entity("RapChieuPhim.Entities.Phim", b =>
         {
             var id = b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int");
             SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
@@ -22,7 +22,7 @@ internal static class MoHinhKhoiTao
             b.ToTable("Phim", t => t.HasCheckConstraint("CK_Phim_ThoiLuong", "[ThoiLuongPhut] BETWEEN 1 AND 1440"));
         });
 
-        modelBuilder.Entity("RapChieuPhim.DAL.Entities.Phong", b =>
+        modelBuilder.Entity("RapChieuPhim.Entities.Phong", b =>
         {
             var id = b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int");
             SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
@@ -34,7 +34,7 @@ internal static class MoHinhKhoiTao
             b.ToTable("Phong", t => t.HasCheckConstraint("CK_Phong_KichThuoc", "[SoHang] BETWEEN 1 AND 26 AND [SoGheMoiHang] BETWEEN 1 AND 50"));
         });
 
-        modelBuilder.Entity("RapChieuPhim.DAL.Entities.Ghe", b =>
+        modelBuilder.Entity("RapChieuPhim.Entities.Ghe", b =>
         {
             var id = b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int");
             SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
@@ -45,7 +45,7 @@ internal static class MoHinhKhoiTao
             b.ToTable("Ghe");
         });
 
-        modelBuilder.Entity("RapChieuPhim.DAL.Entities.SuatChieu", b =>
+        modelBuilder.Entity("RapChieuPhim.Entities.SuatChieu", b =>
         {
             var id = b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int");
             SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
@@ -59,17 +59,17 @@ internal static class MoHinhKhoiTao
             b.ToTable("SuatChieu", t => t.HasCheckConstraint("CK_SuatChieu_Gio", "[KetThuc] > [BatDau]"));
         });
 
-        modelBuilder.Entity("RapChieuPhim.DAL.Entities.Ghe", b =>
+        modelBuilder.Entity("RapChieuPhim.Entities.Ghe", b =>
         {
-            b.HasOne("RapChieuPhim.DAL.Entities.Phong", null).WithMany().HasForeignKey("PhongId")
+            b.HasOne("RapChieuPhim.Entities.Phong", null).WithMany().HasForeignKey("PhongId")
                 .OnDelete(DeleteBehavior.Restrict).IsRequired();
         });
 
-        modelBuilder.Entity("RapChieuPhim.DAL.Entities.SuatChieu", b =>
+        modelBuilder.Entity("RapChieuPhim.Entities.SuatChieu", b =>
         {
-            b.HasOne("RapChieuPhim.DAL.Entities.Phim", null).WithMany().HasForeignKey("PhimId")
+            b.HasOne("RapChieuPhim.Entities.Phim", null).WithMany().HasForeignKey("PhimId")
                 .OnDelete(DeleteBehavior.Restrict).IsRequired();
-            b.HasOne("RapChieuPhim.DAL.Entities.Phong", null).WithMany().HasForeignKey("PhongId")
+            b.HasOne("RapChieuPhim.Entities.Phong", null).WithMany().HasForeignKey("PhongId")
                 .OnDelete(DeleteBehavior.Restrict).IsRequired();
         });
     }

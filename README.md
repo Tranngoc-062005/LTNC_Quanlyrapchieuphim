@@ -33,16 +33,34 @@ Chọn cùng một ngày trong tương lai cho các suất trong bảng dưới 
 | 6 | Tạo Phòng 02, xếp suất lúc 18:00 ở phòng này. | Lưu được suất cùng giờ ở phòng khác. |
 | 7 | Tab Phim → chọn phim đã xếp lịch → Xóa dòng chọn → xác nhận. | Hiện thông báo phim đã có suất. Dữ liệu còn nguyên. |
 | 8 | Đóng ứng dụng và mở lại. | Hai phòng, danh sách ghế và ba suất vừa nhập vẫn còn. |
+| 9 | Tab Lịch chiếu → đánh dấu ô Ngày chiếu, chọn ngày đã xếp → Lọc. | Chỉ còn các suất của ngày đó. Bỏ lọc để xem lại tất cả. |
+| 10 | Chọn suất ở Phòng 02 → Sửa dòng chọn → đổi giờ → Lưu thay đổi. Sau đó Xóa dòng chọn. | Suất chưa có vé sửa và xóa được. |
+| 11 | Tab Phòng và ghế → đổi tên Phòng 02, rồi xóa phòng này. | Phòng và ghế bị xóa cùng nhau. Phòng 01 đã có suất nên không xóa được. |
 
 Để thử việc sửa, chọn dòng phim rồi bấm **Sửa dòng chọn**, nhập thời lượng mới và bấm **Lưu thay đổi**. Các suất đã xếp giữ nguyên giờ kết thúc. Suất tạo sau đó dùng thời lượng mới. Để thử việc xóa thành công, thêm một phim khác và xóa trước khi xếp lịch cho phim đó.
 
-## Theo dõi một thao tác trong mã nguồn
+## Cấu trúc và nơi đọc mã nguồn
 
-| Project | Tệp nên đọc | Vai trò khi xếp suất |
+Bốn project, gọi một chiều: **View → Business → DAL**. Cả ba cùng dùng **Entities**.
+
+| Project | Loại | Vai trò |
 |---|---|---|
-| RapChieuPhim.View | FrmChinh.cs, hàm btnXepLich_Click | Lấy phim, phòng và thời gian từ form. Gọi Business rồi cập nhật bảng lịch. |
-| RapChieuPhim.Business | RapService.cs, hàm XepSuatAsync | Xác minh phim và phòng, tính giờ kết thúc theo thời lượng, yêu cầu kiểm tra trùng và quyết định ghi suất. |
-| RapChieuPhim.DAL | RapDal.cs, hàm TrungLichAsync và ThemSuatAsync | Truy vấn các suất của cùng phòng, lưu suất mới bằng EF Core. Việc kiểm tra và ghi nằm trong cùng một giao dịch. |
+| RapChieuPhim.Entities | Library | Lớp thực thể kèm Data Annotations và các dòng dữ liệu để hiển thị. |
+| RapChieuPhim.DAL | Library | DbContext, migration và truy vấn EF Core. |
+| RapChieuPhim.Business | Library | Quy tắc nghiệp vụ, kiểm tra dữ liệu, phạm vi giao dịch. |
+| RapChieuPhim.View | Windows app | Form, UserControl và cấu hình DI trong Program.cs. |
+
+Mỗi chức năng có một tệp riêng ở từng tầng:
+
+| Chức năng | View | Business | DAL |
+|---|---|---|---|
+| Phim | UcPhim.cs | PhimService.cs | PhimDal.cs |
+| Lịch chiếu | UcLichChieu.cs | LichChieuService.cs | LichChieuDal.cs |
+| Doanh thu | UcDoanhThu.cs | DoanhThuService.cs | DoanhThuDal.cs |
+| Phòng và ghế | UcPhong.cs, FrmSoDoGhe.cs | PhongService.cs | PhongDal.cs |
+| Đặt vé, bán vé | FrmQuayVe.cs | QuayVeService.cs | QuayVeDal.cs |
+
+Ví dụ khi xếp suất: `UcLichChieu.btnLuu_Click` → `RapService.LuuSuatAsync` (kiểm tra giờ, tính giờ kết thúc, mở giao dịch) → `RapDal.TrungLichAsync` và `LuuSuatAsync`.
 
 **Mô hình dữ liệu hiện tại.** Một phòng có nhiều ghế. Một phim có nhiều suất chiếu. Mỗi suất thuộc một phòng và chiếu một phim. Tổ hợp phòng và ký hiệu ghế là duy nhất. Khi xếp suất, hai khoảng thời gian trùng nhau nếu suất cũ bắt đầu trước lúc suất mới kết thúc và suất mới bắt đầu trước lúc suất cũ kết thúc.
 
@@ -58,9 +76,10 @@ Quy ước cho bản thử: mỗi lần giao dịch xử lý một ghế. Nhân 
 
 ## Đọc code theo yêu cầu của cô
 
-- **Dependency injection.** Đọc Program.cs của View. Container đăng ký IRapService và cách mở một IRapDal mới. Form nhận IRapService qua constructor. Mỗi nghiệp vụ mở một phiên DAL và giải phóng DbContext khi kết thúc.
+- **Dependency injection.** Đọc Program.cs của View. Container đăng ký IRapService và cách mở một IRapDal mới. Các UserControl nhận IRapService qua constructor, FrmChinh nhận các UserControl. Mỗi nghiệp vụ mở một phiên DAL và giải phóng DbContext khi kết thúc.
 - **Bất đồng bộ.** Từ sự kiện Click, theo lời gọi có await xuống Business rồi tới truy vấn EF Core hoặc SaveChangesAsync. Các hàm tính giờ, đổi trạng thái điều khiển và vẽ ghế chạy đồng bộ.
-- **Transaction nhiều bảng.** Trong QuayVeService.cs, GhiNhanVeAsync mở giao dịch Serializable. Bán trực tiếp thêm Ve rồi thêm ThanhToan. Nếu bước hai lỗi, việc giải phóng transaction chưa commit hoàn tác cả hai. Tạo phòng và các ghế cũng dùng một transaction.
+- **Transaction nhiều bảng.** Trong QuayVeService.cs, GhiNhanVeAsync mở giao dịch Serializable. Bán trực tiếp thêm Ve rồi thêm ThanhToan. Nếu bước hai lỗi, việc giải phóng transaction chưa commit hoàn tác cả hai. Tạo phòng và xóa phòng ghi trên hai bảng Phong và Ghe cũng dùng một transaction.
+- **Kiểm tra dữ liệu.** Entity khai báo [Required], [StringLength], [Range]. KiemTraDuLieu.cs ở Business gọi Validator.TryValidateObject trước khi ghi.
 - **Điều khiển.** SelectedItem của ComboBox cung cấp đối tượng phim/phòng, CurrentRow.DataBoundItem của DataGridView xác định suất/ghế được chọn. NumericUpDown giới hạn giá. Click phát sinh nghiệp vụ, SelectionChanged bật hoặc khóa các nút đúng trạng thái.
 - **Đọc doanh thu.** LayDoanhThuAsync đi từ ThanhToan qua Ve và SuatChieu đến Phim. Khóa chính ThanhToan.VeId cho phép tối đa một khoản thu trên một vé.
 
@@ -72,4 +91,6 @@ Thư mục KiemThu là chương trình kiểm thử riêng, nằm ngoài solutio
 dotnet run --project KiemThu
 ```
 
-Nếu dùng instance SQL Express riêng, chạy `dotnet run --project KiemThu -- ".\SQLEXPRESS"`. Bài kiểm thử tự tạo CSDL tên Rap_Test_ kèm mã ngẫu nhiên và dọn CSDL thử sau khi chạy. Nó thử nâng cấp từ mốc 01, trùng lịch, đặt và bán, chống bán lặp, doanh thu, giao dịch lỗi giữa hai bước và hai quầy tranh ghế. Mỗi dòng OK là một ca đã đạt trên máy chạy; lỗi trả về báo hiệu nhóm cần kiểm tra trước khi demo.
+Nếu dùng instance SQL Express riêng, chạy `dotnet run --project KiemThu -- ".\SQLEXPRESS"`. Bài kiểm thử tự tạo CSDL tên Rap_Test_ kèm mã ngẫu nhiên và dọn CSDL thử sau khi chạy. Nó thử nâng cấp từ mốc 01, trùng lịch, đặt và bán, chống bán lặp, doanh thu, giao dịch lỗi giữa hai bước và hai quầy tranh ghế, tìm kiếm, sửa và xóa suất, đổi tên và xóa phòng, doanh thu theo ngày. Mỗi dòng OK là một ca đã đạt trên máy chạy; lỗi trả về báo hiệu nhóm cần kiểm tra trước khi demo.
+
+GitHub Actions cũng build solution và chạy bài kiểm thử này trên Windows với LocalDB cho mỗi pull request (`.github/workflows/kiem-thu.yml`).

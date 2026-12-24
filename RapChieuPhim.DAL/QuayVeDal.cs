@@ -1,20 +1,10 @@
 using Microsoft.EntityFrameworkCore;
-using RapChieuPhim.DAL.Entities;
+using RapChieuPhim.Entities;
 
 namespace RapChieuPhim.DAL;
 
-public sealed record DongGhe(int GheId, string KyHieu, int? VeId, string TenKhach, int? GiaVe, bool DaBan)
-{
-    public string TrangThai => DaBan ? "Đã bán" : VeId.HasValue ? "Đã đặt" : "Trống";
-}
-
-public sealed record DongDoanhThu(int PhimId, string TenPhim, int SoVe, long DoanhThu);
-
 public sealed partial class RapDal
 {
-    public Task<SuatChieu?> TimSuatAsync(int id) =>
-        db.SuatChieu.AsNoTracking().SingleOrDefaultAsync(s => s.Id == id);
-
     public Task<bool> GheThuocPhongAsync(int gheId, int phongId) =>
         db.Ghe.AnyAsync(g => g.Id == gheId && g.PhongId == phongId);
 
@@ -51,20 +41,5 @@ public sealed partial class RapDal
     {
         db.Ve.Remove(ve);
         await db.SaveChangesAsync();
-    }
-
-    public Task<List<DongDoanhThu>> LayDoanhThuAsync()
-    {
-        var daThu = from t in db.ThanhToan
-                    join v in db.Ve on t.VeId equals v.Id
-                    join s in db.SuatChieu on v.SuatChieuId equals s.Id
-                    select new { s.PhimId, v.GiaVe };
-
-        return (from p in db.Phim
-                orderby p.TenPhim, p.Id
-                select new DongDoanhThu(p.Id, p.TenPhim,
-                    daThu.Count(v => v.PhimId == p.Id),
-                    daThu.Where(v => v.PhimId == p.Id).Sum(v => (long?)v.GiaVe) ?? 0L))
-                .ToListAsync();
     }
 }

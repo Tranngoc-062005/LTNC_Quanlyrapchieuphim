@@ -1,5 +1,5 @@
 using Microsoft.EntityFrameworkCore;
-using RapChieuPhim.DAL.Entities;
+using RapChieuPhim.Entities;
 
 namespace RapChieuPhim.DAL;
 

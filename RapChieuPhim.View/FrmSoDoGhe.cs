@@ -1,5 +1,5 @@
 using System.Drawing.Drawing2D;
-using RapChieuPhim.DAL.Entities;
+using RapChieuPhim.Entities;
 
 namespace RapChieuPhim.View;
 

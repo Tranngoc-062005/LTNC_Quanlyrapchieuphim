@@ -29,6 +29,10 @@ internal static class Program
             return () => new RapDal(factory.CreateDbContext());
         });
         services.AddSingleton<IRapService, RapService>();
+        services.AddTransient<UcPhim>();
+        services.AddTransient<UcPhong>();
+        services.AddTransient<UcLichChieu>();
+        services.AddTransient<UcDoanhThu>();
         services.AddTransient<FrmChinh>();
         using var provider = services.BuildServiceProvider();
         Application.Run(provider.GetRequiredService<FrmChinh>());
