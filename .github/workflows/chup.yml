@@ -1,0 +1,21 @@
+name: chup
+on: {push: {branches: [tmp/chup-giao-dien]}}
+permissions: {contents: write}
+jobs:
+  chup:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: {dotnet-version: 10.0.x}
+      - shell: bash
+        run: |
+          mkdir -p anh; sqllocaldb start MSSQLLocalDB || true
+          set -o pipefail; ok=0
+          dotnet build QuanLyRapChieuPhim.sln 2>&1 | tee anh/build.txt || ok=1
+          dotnet run --project KiemThu 2>&1 | tee anh/kiemthu.txt || ok=1
+          timeout 180 dotnet run --project ChupThu 2>&1 | tee anh/ui.txt || ok=1
+          git config user.name ci; git config user.email ci@localhost
+          git add -f anh; git commit -m "anh [skip ci]"; git push origin HEAD:refs/heads/tmp/chup-giao-dien
+          exit $ok
