@@ -1,19 +1,17 @@
+D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.View\RapChieuPhim.View.csproj : warning NU1510: PackageReference System.Configuration.ConfigurationManager will not be pruned. This package is automatically available and does not need to be referenced explicitly. Remove the PackageReference item. [D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\ChupThu\ChupThu.csproj]
 D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.DAL\RapChieuPhim.DAL.csproj : warning NU1902: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2fmv-rv2c-59x7 [D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\ChupThu\ChupThu.csproj]
+D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.DAL\RapChieuPhim.DAL.csproj : warning NU1903: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx [D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\ChupThu\ChupThu.csproj]
 D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.Business\RapChieuPhim.Business.csproj : warning NU1902: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2fmv-rv2c-59x7 [D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\ChupThu\ChupThu.csproj]
 D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.Business\RapChieuPhim.Business.csproj : warning NU1903: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx [D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\ChupThu\ChupThu.csproj]
-D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.DAL\RapChieuPhim.DAL.csproj : warning NU1903: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx [D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\ChupThu\ChupThu.csproj]
-D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.View\RapChieuPhim.View.csproj : warning NU1510: PackageReference System.Configuration.ConfigurationManager will not be pruned. This package is automatically available and does not need to be referenced explicitly. Remove the PackageReference item. [D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\ChupThu\ChupThu.csproj]
 D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.Business\RapChieuPhim.Business.csproj : warning NU1902: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2fmv-rv2c-59x7
 D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.Business\RapChieuPhim.Business.csproj : warning NU1903: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx
 D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.DAL\RapChieuPhim.DAL.csproj : warning NU1902: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2fmv-rv2c-59x7
 D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.DAL\RapChieuPhim.DAL.csproj : warning NU1903: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx
 D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.View\RapChieuPhim.View.csproj : warning NU1510: PackageReference System.Configuration.ConfigurationManager will not be pruned. This package is automatically available and does not need to be referenced explicitly. Remove the PackageReference item.
-1-phim
-2-phim-tim
-3-phong
-4-lich
-5-doanh-thu
-6-lich-nho
-7-quay-ve
-loc ve: 1
-8-tim-ve
+b1
+b4
+b4b
+b2
+b3
+b5
+b6
