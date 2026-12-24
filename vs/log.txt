@@ -1,0 +1,42 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261224133207
+Username: runnervm8z2it\runneradmin
+RunAs User: runnervm8z2it\runneradmin
+Configuration Name: 
+Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\eda01057-73e5-4d5f-ba5a-bd4247b3b646.ps1'
+Process ID: 1628
+PSVersion: 5.1.26100.34029
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.34029
+BuildVersion: 10.0.26100.34029
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is vs/log.txt
+
+
+DTE 18.0
+Microsoft Visual Studio 18.0 Enterprise
+anh 00-mo 1920x1080
+anh 01-Phim 1920x1080
+anh 02-Ve 1920x1080
+anh 03-PhimDal 1920x1080
+anh 04-RapDbContext 1920x1080
+anh 05-QuayVeService 1920x1080
+anh 06-LichChieuService 1920x1080
+anh 07-Program 1920x1080
+anh 08-UcPhim 1920x1080
+anh 09-UcLichChieu 1920x1080
+anh 10-UcDoanhThu 1920x1080
+anh 11-UcPhong 1920x1080
+anh 12-FrmQuayVe 1920x1080
+anh 20-designer-UcPhim 1920x1080
+anh 20-designer-FrmChinh 1920x1080
+**********************
+Windows PowerShell transcript end
+End time: 20261224133820
+**********************
