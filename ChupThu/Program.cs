@@ -18,6 +18,6 @@ static class P {
     t.SelectedIndex=1; await Task.Delay(1500); Anh(f,"b4");
     var ph=(Phong)F<DataGridView>(b,"dgvPhong").Rows[0].DataBoundItem!; var so=(Form)Activator.CreateInstance(typeof(FrmChinh).Assembly.GetType("RapChieuPhim.View.FrmSoDoGhe")!,ph,await s.LayGheAsync(ph.Id))!; so.Show(); await Task.Delay(700); Anh(so,"b4b"); so.Close();
     t.SelectedIndex=2; await Task.Delay(1500); Anh(f,"b2"); t.SelectedIndex=3; await Task.Delay(1500); Anh(f,"b3");
-    var ds=await s.LayLichAsync(); var q=(Form)Activator.CreateInstance(typeof(FrmChinh).Assembly.GetType("RapChieuPhim.View.FrmQuayVe")!,s,ds[0])!; q.Show(); await Task.Delay(1500); var gv=F<DataGridView>(q,"bang"); gv.CurrentCell=gv.Rows[4].Cells[0]; Anh(q,"b5"); gv.CurrentCell=gv.Rows[6].Cells[0]; Anh(q,"b6"); q.Close();
+    var ds=await s.LayLichAsync(); var q=(Form)Activator.CreateInstance(typeof(FrmChinh).Assembly.GetType("RapChieuPhim.View.FrmQuayVe")!,s,ds[0])!; q.Show(); await Task.Delay(1500); var gv=F<DataGridView>(q,"bang"); gv.CurrentCell=gv.Rows[4].Cells[0]; if(F<TextBox>(q,"ten").Text!="An"||!F<Button>(q,"ban").Enabled||F<Button>(q,"dat").Enabled) throw new Exception("A5 sai"); Anh(q,"b5"); gv.CurrentCell=gv.Rows[6].Cells[0]; if(F<TextBox>(q,"ten").Text!=""||!F<Button>(q,"dat").Enabled||F<Button>(q,"huy").Enabled) throw new Exception("A7 sai"); Anh(q,"b6"); q.Close();
    }catch(Exception x){loi=x;} f.Close(); };
   Application.Run(f); if(loi!=null){Console.WriteLine("::error::"+loi.ToString().Replace("\r","").Replace("\n"," | ")); return 1;} return 0; } }
