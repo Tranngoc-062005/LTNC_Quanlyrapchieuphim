@@ -1,7 +1,7 @@
-D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.Business\RapChieuPhim.Business.csproj : warning NU1902: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2fmv-rv2c-59x7 [D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\KiemThu\KiemThu.csproj]
-D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.Business\RapChieuPhim.Business.csproj : warning NU1903: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx [D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\KiemThu\KiemThu.csproj]
 D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.DAL\RapChieuPhim.DAL.csproj : warning NU1902: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2fmv-rv2c-59x7 [D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\KiemThu\KiemThu.csproj]
+D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.Business\RapChieuPhim.Business.csproj : warning NU1902: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2fmv-rv2c-59x7 [D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\KiemThu\KiemThu.csproj]
 D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.DAL\RapChieuPhim.DAL.csproj : warning NU1903: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx [D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\KiemThu\KiemThu.csproj]
+D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.Business\RapChieuPhim.Business.csproj : warning NU1903: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx [D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\KiemThu\KiemThu.csproj]
 D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\KiemThu\KiemThu.csproj : warning NU1902: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2fmv-rv2c-59x7
 D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\KiemThu\KiemThu.csproj : warning NU1903: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx
 D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\KiemThu\KiemThu.csproj : warning NU1902: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2fmv-rv2c-59x7
@@ -10,30 +10,37 @@ D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.DAL\RapChieuPh
 D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.DAL\RapChieuPhim.DAL.csproj : warning NU1903: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx
 D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.Business\RapChieuPhim.Business.csproj : warning NU1902: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-2fmv-rv2c-59x7
 D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\RapChieuPhim.Business\RapChieuPhim.Business.csproj : warning NU1903: Package 'System.Security.Cryptography.Pkcs' 9.0.4 has a known high severity vulnerability, https://github.com/advisories/GHSA-846f-f764-76mx
-OK · Nâng cấp giữ phim, phòng và cho phép xếp lịch.
-OK · Chặn lịch trùng.
-OK · Phòng 2 × 3 có sáu ghế.
-OK · Đặt ghế chưa phát sinh doanh thu.
-OK · Thu đúng giá đã đặt.
-OK · Chặn thu lần hai.
-OK · Cùng ghế ở suất khác bán được.
-OK · Cửa sổ cũ không thể bán nhầm vé vừa được người khác đặt lại.
-OK · Ghi khoản thu lỗi thì vé mới cũng được hoàn tác.
-OK · Hai quầy tranh một ghế chỉ tạo một khoản thu.
-OK · Tìm phim theo một phần tên.
-OK · Data Annotations chặn phim không có tên.
-OK · Chặn xếp suất ở quá khứ.
-OK · Lọc lịch theo ngày và tên phim.
-OK · Sửa giờ chồng lên chính suất đó và tính lại giờ kết thúc.
-OK · Sửa sang giờ trùng suất khác bị chặn.
-OK · Suất đã có vé không sửa, không xóa được.
-OK · Xóa suất chưa có vé.
-OK · Ghế A10 xếp sau A9.
-OK · Đổi sang tên phòng đã có bị chặn.
-OK · Đổi tên rồi tìm lại phòng.
-OK · Xóa phòng kèm toàn bộ ghế.
-OK · Phòng đã có suất thì giữ nguyên phòng và ghế.
-OK · Doanh thu lọc theo khoảng ngày.
-OK · Chặn khoảng ngày ngược.
-OK · Tệp Excel có đúng tổng vé và tổng tiền.
-OK · Tệp đang mở thì báo lỗi rõ ràng.
+Unhandled exception. Microsoft.Data.SqlClient.SqlException (0x80131904): A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: SQL Network Interfaces, error: 50 - Local Database Runtime error occurred. Error occurred during LocalDB instance startup: SQL Server process failed to start.
+)
+ ---> System.ComponentModel.Win32Exception (0x89C5010A): Unknown error (0x89c5010a)
+   at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+   at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+   at Microsoft.Data.SqlClient.TdsParser.Connect(ServerInfo serverInfo, SqlInternalConnectionTds connHandler, TimeoutTimer timeout, SqlConnectionString connectionOptions, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, TimeoutTimer timeout, Boolean withFailover)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+   at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback)
+   at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionPoolGroupProviderInfo poolGroupProviderInfo, IDbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+   at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(IDbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+   at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.WaitForPendingOpen()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+--- End of stack trace from previous location ---
+   at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+   at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+   at Program.<Main>$(String[] args) in D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\KiemThu\Program.cs:line 23
+   at Program.<Main>$(String[] args) in D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\KiemThu\Program.cs:line 145
+   at Program.<Main>$(String[] args) in D:\a\LTNC_Quanlyrapchieuphim\LTNC_Quanlyrapchieuphim\KiemThu\Program.cs:line 145
+   at Program.<Main>(String[] args)
+ClientConnectionId:00000000-0000-0000-0000-000000000000
+Error Number:-1983577846,State:0,Class:20
