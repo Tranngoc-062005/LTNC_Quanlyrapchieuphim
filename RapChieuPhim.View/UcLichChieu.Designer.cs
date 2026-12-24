@@ -1,5 +1,6 @@
 namespace RapChieuPhim.View;
 
+// Khai báo và đặt thuộc tính cho các điều khiển. Xử lý sự kiện nằm ở tệp .cs cùng tên.
 partial class UcLichChieu
 {
     private Label lblLocNgay = null!;

@@ -3,24 +3,31 @@ using RapChieuPhim.Entities;
 
 namespace RapChieuPhim.View;
 
+// Màn hình quản lý phòng: tạo phòng kèm ghế, đổi tên, xóa, tìm, xem sơ đồ ghế.
 public partial class UcPhong : UcQuanLy
 {
     private readonly IRapService dichVu = null!;
+    // Phòng đang đổi tên. null nghĩa là đang ở chế độ tạo mới.
     private Phong? dangSua;
+    // Từ khóa đang lọc.
     private string tuKhoa = "";
 
+    // Phòng ở dòng đang chọn trong bảng.
     private Phong? PhongChon => dgvPhong.CurrentRow?.DataBoundItem as Phong;
 
     // Visual Studio Designer cần constructor không tham số.
     public UcPhong() => InitializeComponent();
+    // Constructor mà DI container gọi, dichVu là tầng Business.
     public UcPhong(IRapService dichVu) : this() => this.dichVu = dichVu;
 
+    // Nạp danh sách phòng vào bảng.
     protected override async Task TaiDuLieuAsync()
     {
         dgvPhong.DataSource = await dichVu.LayPhongAsync(tuKhoa);
         NhapMoi();
     }
 
+    // Đưa ô nhập về chế độ tạo phòng mới.
     private void NhapMoi()
     {
         dangSua = null;
@@ -31,6 +38,7 @@ public partial class UcPhong : UcQuanLy
         btnLuu.Text = "Tạo phòng";
     }
 
+    // Tìm theo từ khóa đang nhập.
     private async void btnTim_Click(object? sender, EventArgs e)
     {
         tuKhoa = txtTuKhoa.Text;
@@ -41,6 +49,7 @@ public partial class UcPhong : UcQuanLy
         });
     }
 
+    // Xóa điều kiện lọc và hiện lại tất cả.
     private async void btnBoLoc_Click(object? sender, EventArgs e)
     {
         txtTuKhoa.Clear();
@@ -48,6 +57,7 @@ public partial class UcPhong : UcQuanLy
         await TaiLaiAsync();
     }
 
+    // Nhấn Enter trong ô tìm kiếm thì xem như bấm nút Tìm.
     private void txtTuKhoa_KeyDown(object? sender, KeyEventArgs e)
     {
         if (e.KeyCode != Keys.Enter) return;
@@ -55,12 +65,14 @@ public partial class UcPhong : UcQuanLy
         btnTim.PerformClick();
     }
 
+    // Bỏ việc đang sửa, nhập phòng mới.
     private void btnNhapMoi_Click(object? sender, EventArgs e)
     {
         NhapMoi();
         txtTenPhong.Focus();
     }
 
+    // Đưa phòng đang chọn lên ô nhập để đổi tên.
     private void btnSua_Click(object? sender, EventArgs e)
     {
         if (PhongChon is not Phong phong) return;
@@ -74,6 +86,7 @@ public partial class UcPhong : UcQuanLy
         txtTenPhong.Focus();
     }
 
+    // Đang sửa thì đổi tên phòng, ngược lại thì tạo phòng mới.
     private async void btnLuu_Click(object? sender, EventArgs e)
     {
         if (dangSua is Phong phong)
@@ -85,6 +98,7 @@ public partial class UcPhong : UcQuanLy
                 "Đã tạo phòng và danh sách ghế.");
     }
 
+    // Hỏi xác nhận rồi xóa phòng cùng toàn bộ ghế.
     private async void btnXoa_Click(object? sender, EventArgs e)
     {
         if (PhongChon is not Phong phong) return;
@@ -93,6 +107,7 @@ public partial class UcPhong : UcQuanLy
         await GhiRoiTaiLaiAsync(() => dichVu.XoaPhongAsync(phong.Id), "Đã xóa phòng và ghế.");
     }
 
+    // Tải danh sách ghế và mở cửa sổ sơ đồ.
     private async void btnXemGhe_Click(object? sender, EventArgs e)
     {
         if (PhongChon is not Phong phong) return;

@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace RapChieuPhim.DAL.Migrations;
 
+// Migration 1: tạo các bảng Phim, Phong, Ghe, SuatChieu.
 [DbContext(typeof(RapDbContext))]
 [Migration("20261208000100_KhoiTao")]
 public sealed class KhoiTao : Migration

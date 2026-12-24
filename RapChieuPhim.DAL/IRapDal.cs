@@ -3,6 +3,8 @@ using RapChieuPhim.Entities;
 
 namespace RapChieuPhim.DAL;
 
+// Hợp đồng của tầng DAL: những việc đọc, ghi dữ liệu mà Business được phép gọi.
+// Business chỉ biết interface này, không biết lớp cài đặt (Dependency Injection).
 public interface IRapDal : IDisposable
 {
     Task KhoiTaoAsync();
@@ -42,5 +44,5 @@ public interface IRapDal : IDisposable
     Task XoaDatAsync(Ve ve);
 
     // Doanh thu
-    Task<List<DongDoanhThu>> LayDoanhThuAsync(DateTime? tuNgay = null, DateTime? denNgay = null);
+    Task<List<VeDaThu>> LayVeDaThuAsync(DateTime? tuNgay = null, DateTime? denNgay = null);
 }

@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace RapChieuPhim.DAL.Migrations;
 
+// Migration 2: thêm bảng Ve và ThanhToan. Up là áp dụng, Down là quay lại.
 [DbContext(typeof(RapDbContext))]
 [Migration("20261209000100_BanVe")]
 public sealed class BanVe : Migration

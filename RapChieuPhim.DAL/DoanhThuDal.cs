@@ -5,8 +5,9 @@ namespace RapChieuPhim.DAL;
 
 public sealed partial class RapDal
 {
-    // Tính theo ngày thu tiền. denNgay được tính trọn ngày.
-    public Task<List<DongDoanhThu>> LayDoanhThuAsync(DateTime? tuNgay = null, DateTime? denNgay = null)
+    // Lấy các vé đã thu tiền trong khoảng ngày. Vé đang đặt không có ThanhToan nên không xuất hiện.
+    // DAL chỉ lấy dữ liệu, việc đếm vé và cộng tiền do Business tự làm.
+    public Task<List<VeDaThu>> LayVeDaThuAsync(DateTime? tuNgay = null, DateTime? denNgay = null)
     {
         IQueryable<ThanhToan> thanhToan = db.ThanhToan;
         if (tuNgay.HasValue)
@@ -16,19 +17,15 @@ public sealed partial class RapDal
         }
         if (denNgay.HasValue)
         {
+            // Lấy trọn ngày cuối: thu trước 0 giờ của ngày hôm sau.
             DateTime truoc = denNgay.Value.Date.AddDays(1);
             thanhToan = thanhToan.Where(t => t.LucThu < truoc);
         }
-        var daThu = from t in thanhToan
-                    join v in db.Ve on t.VeId equals v.Id
-                    join s in db.SuatChieu on v.SuatChieuId equals s.Id
-                    select new { s.PhimId, v.GiaVe };
 
-        return (from p in db.Phim
-                orderby p.TenPhim, p.Id
-                select new DongDoanhThu(p.Id, p.TenPhim,
-                    daThu.Count(v => v.PhimId == p.Id),
-                    daThu.Where(v => v.PhimId == p.Id).Sum(v => (long?)v.GiaVe) ?? 0L))
-                .ToListAsync();
+        // Đi từ khoản thu sang vé để biết giá, sang suất chiếu để biết phim.
+        return (from t in thanhToan
+                join v in db.Ve on t.VeId equals v.Id
+                join s in db.SuatChieu on v.SuatChieuId equals s.Id
+                select new VeDaThu(s.PhimId, v.GiaVe)).ToListAsync();
     }
 }
