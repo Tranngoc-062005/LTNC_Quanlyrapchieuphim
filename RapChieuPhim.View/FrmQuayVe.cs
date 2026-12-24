@@ -4,8 +4,10 @@ using RapChieuPhim.Entities;
 
 namespace RapChieuPhim.View;
 
+// Quầy vé của một suất chiếu: đặt ghế, bán vé, hủy đặt, tìm vé.
 internal sealed class FrmQuayVe : Form
 {
+    // Các điều khiển trên form. Form này dựng giao diện bằng code thay cho Designer.
     private readonly IRapService dichVu;
     private readonly DongLichChieu suat;
     private readonly DataGridView bang = new();
@@ -21,10 +23,13 @@ internal sealed class FrmQuayVe : Form
     private readonly Button tai = new() { Text = "Tải lại ghế", AutoSize = true };
     private readonly Label thongBao = new() { Dock = DockStyle.Bottom, Height = 35, TextAlign = ContentAlignment.MiddleLeft };
     private readonly TextBox tim = new() { Width = 165, MaxLength = 100, PlaceholderText = "Tên khách, ghế, trạng thái" };
+    // Toàn bộ ghế đã tải của suất, dùng để lọc khi tìm vé.
     private List<DongGhe> tatCaGhe = new();
     private bool dangXuLy;
+    // Ghế ở dòng đang chọn trong bảng.
     private DongGhe? GheChon => bang.CurrentRow?.DataBoundItem as DongGhe;
 
+    // Dựng giao diện và gắn sự kiện cho các nút.
     public FrmQuayVe(IRapService dichVu, DongLichChieu suat)
     {
         this.dichVu = dichVu;
@@ -61,6 +66,7 @@ internal sealed class FrmQuayVe : Form
         ThemCot("TenKhach", "Khách đặt");
         ThemCot("GiaVe", "Giá vé (đồng)", "N0");
         Controls.AddRange(new Control[] { bang, nut, nhap, tieuDe, thongBao });
+        // Gắn sự kiện: mỗi nút gọi CapNhatAsync với thao tác tương ứng.
         Shown += async (_, _) => await CapNhatAsync(null);
         tai.Click += async (_, _) => await CapNhatAsync(null);
         dat.Click += async (_, _) => await CapNhatAsync(ThaoTacVe.Dat);
@@ -72,6 +78,7 @@ internal sealed class FrmQuayVe : Form
         HienThiGhe();
     }
 
+    // Thêm một cột vào bảng ghế, thuocTinh là tên thuộc tính của DongGhe.
     private void ThemCot(string thuocTinh, string nhan, string dinhDang = "")
     {
         var cot = new DataGridViewTextBoxColumn { DataPropertyName = thuocTinh, HeaderText = nhan };
@@ -82,17 +89,38 @@ internal sealed class FrmQuayVe : Form
     // Lọc trên danh sách đã tải, nên gõ tới đâu lọc tới đó mà không truy vấn lại CSDL.
     private void HienDanhSach(int? gheId)
     {
-        string tuKhoa = tim.Text.Trim();
-        bang.DataSource = tatCaGhe.Where(g => tuKhoa.Length == 0
-            || g.KyHieu.Equals(tuKhoa, StringComparison.CurrentCultureIgnoreCase)
-            || g.TenKhach.Contains(tuKhoa, StringComparison.CurrentCultureIgnoreCase)
-            || g.TrangThai.Contains(tuKhoa, StringComparison.CurrentCultureIgnoreCase)).ToList();
+        string tuKhoa = XuLyChuoi.CatKhoangTrang(tim.Text);
+        var ketQua = new List<DongGhe>();
+        foreach (var ghe in tatCaGhe)
+        {
+            // Ký hiệu ghế phải khớp hoàn toàn, để tìm A1 không ra cả A10.
+            if (XuLyChuoi.BangNhau(ghe.KyHieu, tuKhoa)
+                || XuLyChuoi.ChuaTuKhoa(ghe.TenKhach, tuKhoa)
+                || XuLyChuoi.ChuaTuKhoa(ghe.TrangThai, tuKhoa))
+                ketQua.Add(ghe);
+        }
+        bang.DataSource = ketQua;
+        // Chọn lại ghế đang thao tác trước khi lọc.
         foreach (DataGridViewRow dong in bang.Rows)
             if (dong.DataBoundItem is DongGhe item && item.GheId == gheId)
                 bang.CurrentCell = dong.Cells[0];
         HienThiGhe();
     }
 
+    // Đếm số ghế trống, đã đặt, đã bán để hiện dưới bảng.
+    private static string DemGhe(List<DongGhe> dsGhe)
+    {
+        int trong = 0, daDat = 0, daBan = 0;
+        foreach (var ghe in dsGhe)
+        {
+            if (ghe.DaBan) daBan++;
+            else if (ghe.VeId != null) daDat++;
+            else trong++;
+        }
+        return $"{dsGhe.Count} ghế: {trong} trống, {daDat} đã đặt, {daBan} đã bán.";
+    }
+
+    // Hiện thông tin ghế đang chọn và chỉ bật những nút hợp lệ với trạng thái của ghế.
     private void HienThiGhe()
     {
         var ghe = GheChon;
@@ -106,6 +134,7 @@ internal sealed class FrmQuayVe : Form
         huy.Enabled = daDat && !dangXuLy;
     }
 
+    // Thực hiện thao tác rồi tải lại danh sách ghế. thaoTac = null là chỉ tải lại.
     private async Task CapNhatAsync(ThaoTacVe? thaoTac)
     {
         if (dangXuLy) return;
@@ -113,6 +142,7 @@ internal sealed class FrmQuayVe : Form
         string khach = ten.Text;
         int giaChon = (int)gia.Value;
         if (thaoTac.HasValue && ghe == null) return;
+        // Bán và hủy đặt cần hỏi lại trước khi ghi.
         if (thaoTac == ThaoTacVe.Ban || thaoTac == ThaoTacVe.HuyDat)
         {
             string hoi = thaoTac == ThaoTacVe.Ban
@@ -121,6 +151,7 @@ internal sealed class FrmQuayVe : Form
             if (MessageBox.Show(this, hoi, "Quầy vé", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
                 return;
         }
+        // Khóa các điều khiển trong lúc chờ CSDL.
         dangXuLy = true;
         tai.Enabled = bang.Enabled = dat.Enabled = ban.Enabled = huy.Enabled = ten.Enabled = gia.Enabled = tim.Enabled = false;
         string ketQua = "";
@@ -139,18 +170,18 @@ internal sealed class FrmQuayVe : Form
         }
         catch (Exception ex)
         {
+            // Hai quầy tranh cùng một ghế: báo bằng câu dễ hiểu.
             ketQua = ex.GetBaseException() is SqlException { Number: 1205 or 2601 or 2627 }
                 ? "Ghế vừa được quầy khác xử lý. Kiểm tra lại trạng thái." : ex.Message;
         }
         try
         {
+            // Luôn tải lại, kể cả khi thao tác lỗi, để thấy trạng thái mới nhất.
             var ds = await dichVu.LayGheTheoSuatAsync(suat.Id);
             if (IsDisposed) return;
             tatCaGhe = ds;
             HienDanhSach(ghe?.GheId);
-            thongBao.Text = ketQua.Length > 0 ? ketQua : $"{ds.Count} ghế: "
-                + $"{ds.Count(g => g.VeId == null)} trống, {ds.Count(g => g.VeId != null && !g.DaBan)} đã đặt, "
-                + $"{ds.Count(g => g.DaBan)} đã bán.";
+            thongBao.Text = ketQua.Length > 0 ? ketQua : DemGhe(ds);
         }
         catch (Exception ex)
         {
@@ -171,6 +202,7 @@ internal sealed class FrmQuayVe : Form
         }
     }
 
+    // Không cho đóng cửa sổ khi đang ghi dữ liệu.
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
         if (dangXuLy && e.CloseReason == CloseReason.UserClosing) e.Cancel = true;

@@ -74,12 +74,24 @@ try
     Kiem(haiQuay.Count(ok => ok) == 1 && cuoi.SoVe == 3 && cuoi.DoanhThu == 210000,
         "Hai quầy tranh một ghế chỉ tạo một khoản thu.");
 
-    // Phim: tìm kiếm và Data Annotations.
+    // Các hàm chuỗi tự viết.
+    Kiem(XuLyChuoi.CatKhoangTrang(" \t Mùa hè  năm ấy \n") == "Mùa hè  năm ấy" && XuLyChuoi.CatKhoangTrang("   ") == ""
+        && XuLyChuoi.CatKhoangTrang("") == "", "Tự cắt khoảng trắng hai đầu.");
+    Kiem(XuLyChuoi.ChuaTuKhoa("Đường Về Phố Cũ", "đường") && XuLyChuoi.ChuaTuKhoa("Phố Cũ", "cũ") && XuLyChuoi.ChuaTuKhoa("aab", "ab")
+        && XuLyChuoi.ChuaTuKhoa("An", "") && !XuLyChuoi.ChuaTuKhoa("An", "Anh") && !XuLyChuoi.ChuaTuKhoa("", "a"), "Tự tìm từ khóa, không phân biệt hoa thường.");
+    Kiem(XuLyChuoi.BangNhau("a1", "A1") && !XuLyChuoi.BangNhau("A10", "A1"), "Tự so sánh ký hiệu ghế.");
+
+    // Phim: tìm kiếm và kiểm tra dữ liệu.
     await dichVu.LuuPhimAsync(null, "Chuyến tàu đêm", 100);
     Kiem((await dichVu.LayPhimAsync("tàu")).Single().TenPhim == "Chuyến tàu đêm"
         && (await dichVu.LayPhimAsync("khong co")).Count == 0, "Tìm phim theo một phần tên.");
     Kiem(await BiChanAsync(() => dichVu.LuuPhimAsync(null, "   ", 90)) == "Phải nhập tên phim.",
-        "Data Annotations chặn phim không có tên.");
+        "Chặn phim không có tên.");
+    Kiem(await BiChanAsync(() => dichVu.LuuPhimAsync(null, new string('a', 151), 90)) != null
+        && await BiChanAsync(() => dichVu.LuuPhimAsync(null, "X", 0)) != null
+        && await BiChanAsync(() => dichVu.TaoPhongAsync("X", 27, 1)) != null
+        && await BiChanAsync(() => dichVu.TaoPhongAsync("X", 1, 51)) != null
+        && await BiChanAsync(() => dichVu.GhiNhanVeAsync(s2, a2, null, ThaoTacVe.Ban, "", 0)) != null, "Chặn dữ liệu ngoài giới hạn.");
     var phim2 = (await dichVu.LayPhimAsync("tàu")).Single();
 
     // Lịch chiếu: quá khứ, lọc, sửa, xóa.

@@ -2,9 +2,12 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RapChieuPhim.Entities;
 
+// Lớp thực thể Ve: vé của một ghế trong một suất chiếu.
+// Vé chưa có ThanhToan là vé đang đặt, có ThanhToan là vé đã bán.
 public class Ve
 {
     public int Id { get; set; }
+    // Khóa ngoại: vé của suất nào, ghế nào.
     public int SuatChieuId { get; set; }
     public int GheId { get; set; }
 

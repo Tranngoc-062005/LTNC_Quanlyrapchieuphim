@@ -2,6 +2,8 @@ using RapChieuPhim.Entities;
 
 namespace RapChieuPhim.Business;
 
+// Hợp đồng của tầng Business: những chức năng mà giao diện được phép gọi.
+// Form nhận interface này qua constructor (Dependency Injection).
 public interface IRapService
 {
     Task KhoiTaoAsync();
@@ -31,5 +33,6 @@ public interface IRapService
 
     // Doanh thu
     Task<List<DongDoanhThu>> LayDoanhThuAsync(DateTime? tuNgay = null, DateTime? denNgay = null);
+    (int SoVe, long Tien) TinhTong(List<DongDoanhThu> duLieu);
     Task XuatDoanhThuAsync(string duongDan, DateTime? tuNgay = null, DateTime? denNgay = null);
 }

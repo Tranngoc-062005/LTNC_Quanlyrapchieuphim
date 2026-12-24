@@ -6,11 +6,13 @@ namespace RapChieuPhim.View;
 public partial class FrmChinh : Form
 {
     private readonly IRapService dichVu = null!;
+    // true khi đã kết nối được CSDL.
     private bool sanSang;
 
     // Visual Studio Designer cần constructor không tham số.
     public FrmChinh() => InitializeComponent();
 
+    // Constructor mà DI container gọi, nhận sẵn bốn màn hình.
     public FrmChinh(IRapService dichVu, UcPhim ucPhim, UcPhong ucPhong,
         UcLichChieu ucLichChieu, UcDoanhThu ucDoanhThu) : this()
     {
@@ -21,8 +23,19 @@ public partial class FrmChinh : Form
         GanManHinh(tabDoanhThu, ucDoanhThu);
     }
 
-    private UcQuanLy? ManHinhDangMo => tabQuanLy.SelectedTab?.Controls.OfType<UcQuanLy>().FirstOrDefault();
+    // Tìm màn hình nằm trong tab đang mở.
+    private UcQuanLy? ManHinhDangMo
+    {
+        get
+        {
+            if (tabQuanLy.SelectedTab == null) return null;
+            foreach (Control dieuKhien in tabQuanLy.SelectedTab.Controls)
+                if (dieuKhien is UcQuanLy manHinh) return manHinh;
+            return null;
+        }
+    }
 
+    // Đặt một màn hình vào tab và nhận thông báo từ màn hình đó.
     private void GanManHinh(TabPage tab, UcQuanLy manHinh)
     {
         manHinh.Dock = DockStyle.Fill;
@@ -30,6 +43,7 @@ public partial class FrmChinh : Form
         tab.Controls.Add(manHinh);
     }
 
+    // Khi form vừa hiện ra: kết nối CSDL và nạp tab đầu tiên.
     private async void FrmChinh_Shown(object? sender, EventArgs e) => await TaiManHinhAsync();
     private async void btnTaiLai_Click(object? sender, EventArgs e) => await TaiManHinhAsync();
 
@@ -39,6 +53,7 @@ public partial class FrmChinh : Form
         if (sanSang) await TaiManHinhAsync();
     }
 
+    // Lần đầu thì chuẩn bị CSDL, sau đó nạp dữ liệu cho màn hình đang mở.
     private async Task TaiManHinhAsync()
     {
         btnTaiLai.Enabled = false;
