@@ -82,7 +82,7 @@ Tab **Doanh thu theo phim** lọc được theo ngày thu tiền. Nút **Xuất 
 - **Bất đồng bộ.** Từ sự kiện Click, theo lời gọi có await xuống Business rồi tới truy vấn EF Core hoặc SaveChangesAsync. Các hàm tính giờ, đổi trạng thái điều khiển và vẽ ghế chạy đồng bộ.
 - **Transaction nhiều bảng.** Trong QuayVeService.cs, GhiNhanVeAsync mở giao dịch Serializable. Bán trực tiếp thêm Ve rồi thêm ThanhToan. Nếu bước hai lỗi, việc giải phóng transaction chưa commit hoàn tác cả hai. Tạo phòng và xóa phòng ghi trên hai bảng Phong và Ghe cũng dùng một transaction.
 - **Kiểm tra dữ liệu.** Entity khai báo [Required], [StringLength], [Range]. KiemTraDuLieu.cs ở Business gọi Validator.TryValidateObject trước khi ghi.
-- **Điều khiển.** SelectedItem của ComboBox cung cấp đối tượng phim/phòng, CurrentRow.DataBoundItem của DataGridView xác định suất/ghế được chọn. NumericUpDown giới hạn giá. Click phát sinh nghiệp vụ, SelectionChanged bật hoặc khóa các nút đúng trạng thái.
+- **Điều khiển.** SelectedItem của ComboBox cung cấp đối tượng phim/phòng, CurrentRow.DataBoundItem của DataGridView xác định suất/ghế được chọn. NumericUpDown giới hạn giá. Click phát sinh nghiệp vụ, CurrentCellChanged bật hoặc khóa các nút đúng trạng thái.
 - **Đọc doanh thu.** LayDoanhThuAsync đi từ ThanhToan qua Ve và SuatChieu đến Phim. Khóa chính ThanhToan.VeId cho phép tối đa một khoản thu trên một vé.
 
 ## Kiểm thử với LocalDB
