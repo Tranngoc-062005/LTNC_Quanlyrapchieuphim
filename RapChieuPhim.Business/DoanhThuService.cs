@@ -11,4 +11,18 @@ public sealed partial class RapService
         using var dal = moDal();
         return await dal.LayDoanhThuAsync(tuNgay, denNgay);
     }
+
+    public async Task XuatDoanhThuAsync(string duongDan, DateTime? tuNgay = null, DateTime? denNgay = null)
+    {
+        var duLieu = await LayDoanhThuAsync(tuNgay, denNgay);
+        try
+        {
+            // ClosedXML chỉ có hàm ghi đồng bộ, nên chạy ở luồng nền để cửa sổ không bị treo.
+            await Task.Run(() => XuatExcel.GhiDoanhThu(duongDan, duLieu, tuNgay, denNgay));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            throw new InvalidOperationException("Không ghi được tệp. Hãy đóng tệp nếu đang mở, hoặc chọn thư mục khác.", ex);
+        }
+    }
 }

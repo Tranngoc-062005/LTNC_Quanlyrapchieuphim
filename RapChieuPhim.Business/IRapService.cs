@@ -31,4 +31,5 @@ public interface IRapService
 
     // Doanh thu
     Task<List<DongDoanhThu>> LayDoanhThuAsync(DateTime? tuNgay = null, DateTime? denNgay = null);
+    Task XuatDoanhThuAsync(string duongDan, DateTime? tuNgay = null, DateTime? denNgay = null);
 }
