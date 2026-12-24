@@ -53,6 +53,7 @@ internal sealed class FrmQuayVe : Form
         bang.AllowUserToDeleteRows = false;
         bang.MultiSelect = false;
         bang.RowHeadersVisible = false;
+        bang.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         bang.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         bang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         ThemCot("KyHieu", "Ghế");

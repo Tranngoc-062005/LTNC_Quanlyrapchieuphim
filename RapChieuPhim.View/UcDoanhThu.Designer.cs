@@ -114,6 +114,7 @@ partial class UcDoanhThu
         dgvDoanhThu.AutoGenerateColumns = false;
         dgvDoanhThu.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvDoanhThu.BackgroundColor = Color.White;
+        dgvDoanhThu.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         dgvDoanhThu.Dock = DockStyle.Fill;
         dgvDoanhThu.MultiSelect = false;
         dgvDoanhThu.ReadOnly = true;

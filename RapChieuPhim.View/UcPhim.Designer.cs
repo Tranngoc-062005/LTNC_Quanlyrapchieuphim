@@ -181,6 +181,7 @@ partial class UcPhim
         dgvPhim.AutoGenerateColumns = false;
         dgvPhim.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         dgvPhim.BackgroundColor = Color.White;
+        dgvPhim.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         dgvPhim.Dock = DockStyle.Fill;
         dgvPhim.MultiSelect = false;
         dgvPhim.ReadOnly = true;
