@@ -6,23 +6,27 @@ namespace RapChieuPhim.Business;
 
 public sealed partial class RapService
 {
+    // Lấy danh sách phòng, có thể tìm theo tên.
     public async Task<List<Phong>> LayPhongAsync(string tuKhoa = "")
     {
         using var dal = moDal();
-        return await dal.LayPhongAsync(tuKhoa.Trim());
+        return await dal.LayPhongAsync(XuLyChuoi.CatKhoangTrang(tuKhoa));
     }
 
+    // Lấy danh sách ghế để vẽ sơ đồ.
     public async Task<List<Ghe>> LayGheAsync(int phongId)
     {
         using var dal = moDal();
         return await dal.LayGheAsync(phongId);
     }
 
+    // Tạo phòng và tự sinh ghế theo số hàng, số ghế mỗi hàng.
     public async Task TaoPhongAsync(string ten, int soHang, int soGheMoiHang)
     {
-        var phong = new Phong { TenPhong = ten.Trim(), SoHang = soHang, SoGheMoiHang = soGheMoiHang };
-        KiemTraDuLieu.BaoDamHopLe(phong);
+        var phong = new Phong { TenPhong = XuLyChuoi.CatKhoangTrang(ten), SoHang = soHang, SoGheMoiHang = soGheMoiHang };
+        KiemTraDuLieu.KiemTraPhong(phong);
 
+        // Sinh ký hiệu ghế: vòng ngoài là hàng A, B, C..., vòng trong là số 1, 2, 3...
         var kyHieuGhe = new List<string>();
         for (int hang = 0; hang < soHang; hang++)
         {
@@ -38,6 +42,7 @@ public sealed partial class RapService
         }
         catch (DbUpdateException ex) when (ex.InnerException is SqlException { Number: 2601 or 2627 })
         {
+            // 2601 và 2627 là lỗi trùng giá trị duy nhất, ở đây là trùng tên phòng.
             throw new InvalidOperationException("Tên phòng đã tồn tại. Hãy chọn tên khác.");
         }
     }
@@ -48,8 +53,8 @@ public sealed partial class RapService
         using var dal = moDal();
         var phong = await dal.TimPhongAsync(phongId)
             ?? throw new InvalidOperationException("Phòng không còn trong danh sách.");
-        phong.TenPhong = tenMoi.Trim();
-        KiemTraDuLieu.BaoDamHopLe(phong);
+        phong.TenPhong = XuLyChuoi.CatKhoangTrang(tenMoi);
+        KiemTraDuLieu.KiemTraPhong(phong);
         try
         {
             await dal.SuaPhongAsync(phong);
@@ -67,6 +72,7 @@ public sealed partial class RapService
         await using var transaction = await dal.MoGiaoDichAsync();
         var phong = await dal.TimPhongAsync(phongId)
             ?? throw new InvalidOperationException("Phòng không còn trong danh sách.");
+        // Kiểm tra và xóa trong cùng giao dịch, nên không ai kịp xếp suất vào giữa hai bước.
         if (await dal.PhongCoSuatAsync(phongId))
             throw new InvalidOperationException("Phòng đã có suất chiếu nên không thể xóa.");
         await dal.XoaPhongAsync(phong);

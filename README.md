@@ -81,9 +81,10 @@ Tab **Doanh thu theo phim** lọc được theo ngày thu tiền. Nút **Xuất 
 - **Dependency injection.** Đọc Program.cs của View. Container đăng ký IRapService và cách mở một IRapDal mới. Các UserControl nhận IRapService qua constructor, FrmChinh nhận các UserControl. Mỗi nghiệp vụ mở một phiên DAL và giải phóng DbContext khi kết thúc.
 - **Bất đồng bộ.** Từ sự kiện Click, theo lời gọi có await xuống Business rồi tới truy vấn EF Core hoặc SaveChangesAsync. Các hàm tính giờ, đổi trạng thái điều khiển và vẽ ghế chạy đồng bộ.
 - **Transaction nhiều bảng.** Trong QuayVeService.cs, GhiNhanVeAsync mở giao dịch Serializable. Bán trực tiếp thêm Ve rồi thêm ThanhToan. Nếu bước hai lỗi, việc giải phóng transaction chưa commit hoàn tác cả hai. Tạo phòng và xóa phòng ghi trên hai bảng Phong và Ghe cũng dùng một transaction.
-- **Kiểm tra dữ liệu.** Entity khai báo [Required], [StringLength], [Range]. KiemTraDuLieu.cs ở Business gọi Validator.TryValidateObject trước khi ghi.
+- **Phần nhóm tự viết.** KiemTraDuLieu.cs kiểm tra dữ liệu bằng if. XuLyChuoi.cs cắt khoảng trắng và tìm từ khóa. DoanhThuService.cs đếm vé, cộng tiền bằng vòng lặp. LINQ chỉ dùng ở DAL để truy vấn CSDL.
+- **Data Annotations.** [Required], [StringLength] trên entity cho EF Core biết cấu trúc cột.
 - **Điều khiển.** SelectedItem của ComboBox cung cấp đối tượng phim/phòng, CurrentRow.DataBoundItem của DataGridView xác định suất/ghế được chọn. NumericUpDown giới hạn giá. Click phát sinh nghiệp vụ, CurrentCellChanged bật hoặc khóa các nút đúng trạng thái.
-- **Đọc doanh thu.** LayDoanhThuAsync đi từ ThanhToan qua Ve và SuatChieu đến Phim. Khóa chính ThanhToan.VeId cho phép tối đa một khoản thu trên một vé.
+- **Đọc doanh thu.** DAL (LayVeDaThuAsync) đi từ ThanhToan qua Ve và SuatChieu để lấy phim và giá. Business (LayDoanhThuAsync) đếm vé và cộng tiền cho từng phim. Khóa chính ThanhToan.VeId cho phép tối đa một khoản thu trên một vé.
 
 ## Kiểm thử với LocalDB
 

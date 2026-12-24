@@ -3,13 +3,16 @@ namespace RapChieuPhim.View;
 // Lớp cha của các màn hình quản lý: khóa màn hình khi đang chờ và hiển thị lỗi theo cùng một cách.
 public class UcQuanLy : UserControl
 {
+    // true khi một thao tác đang chạy, để bấm hai lần không gây ghi hai lần.
     private bool dangXuLy;
 
+    // Gửi nội dung thông báo lên thanh trạng thái của FrmChinh.
     public event EventHandler<string>? CoThongBao;
 
     // Mỗi màn hình con override để nạp dữ liệu của riêng mình.
     protected virtual Task TaiDuLieuAsync() => Task.CompletedTask;
 
+    // Nạp lại dữ liệu của màn hình. FrmChinh gọi khi chuyển tab hoặc bấm Tải lại.
     public Task TaiLaiAsync() => ThucHienAsync(async () =>
     {
         await TaiDuLieuAsync();
@@ -18,6 +21,8 @@ public class UcQuanLy : UserControl
 
     protected void ThongBao(string noiDung) => CoThongBao?.Invoke(this, noiDung);
 
+    // Mọi thao tác chờ CSDL đều chạy qua hàm này.
+    // congViec là đoạn code cần chạy, được truyền vào dưới dạng hàm.
     protected async Task ThucHienAsync(Func<Task> congViec)
     {
         if (dangXuLy) return;
@@ -26,6 +31,7 @@ public class UcQuanLy : UserControl
         UseWaitCursor = true;
         try
         {
+            // await: chờ mà không làm treo cửa sổ.
             await congViec();
         }
         catch (Exception ex)
@@ -39,6 +45,7 @@ public class UcQuanLy : UserControl
         }
         finally
         {
+            // finally luôn chạy, kể cả khi có lỗi, nên màn hình không bị khóa mãi.
             dangXuLy = false;
             if (!IsDisposed)
             {
@@ -63,6 +70,7 @@ public class UcQuanLy : UserControl
         ThongBao(thongBao);
     });
 
+    // Hỏi Có/Không trước khi xóa.
     protected bool XacNhan(string cauHoi) =>
         MessageBox.Show(this, cauHoi, "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes;
 }

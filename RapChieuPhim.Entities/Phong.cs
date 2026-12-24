@@ -2,8 +2,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace RapChieuPhim.Entities;
 
+// Lớp thực thể Phong: một phòng chiếu. Số ghế của phòng = SoHang x SoGheMoiHang.
 public class Phong
 {
+    // Khóa chính, CSDL tự tăng.
     public int Id { get; set; }
 
     [Required(ErrorMessage = "Phải nhập tên phòng.")]
