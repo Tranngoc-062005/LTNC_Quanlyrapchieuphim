@@ -8,6 +8,7 @@ partial class UcDoanhThu
     private DateTimePicker dtpDenNgay = null!;
     private Button btnXem = null!;
     private Button btnBoLoc = null!;
+    private Button btnXuatExcel = null!;
     private FlowLayoutPanel pnlLoc = null!;
     private DataGridViewTextBoxColumn colTenPhim = null!;
     private DataGridViewTextBoxColumn colSoVe = null!;
@@ -23,6 +24,7 @@ partial class UcDoanhThu
         dtpDenNgay = new DateTimePicker();
         btnXem = new Button();
         btnBoLoc = new Button();
+        btnXuatExcel = new Button();
         pnlLoc = new FlowLayoutPanel();
         colTenPhim = new DataGridViewTextBoxColumn();
         colSoVe = new DataGridViewTextBoxColumn();
@@ -74,6 +76,14 @@ partial class UcDoanhThu
         btnBoLoc.UseVisualStyleBackColor = true;
         btnBoLoc.Name = "btnBoLoc";
         btnBoLoc.Click += btnBoLoc_Click;
+        // btnXuatExcel
+        btnXuatExcel.AutoSize = true;
+        btnXuatExcel.Margin = new Padding(3, 3, 6, 3);
+        btnXuatExcel.MinimumSize = new Size(100, 34);
+        btnXuatExcel.Text = "Xuất Excel";
+        btnXuatExcel.UseVisualStyleBackColor = true;
+        btnXuatExcel.Name = "btnXuatExcel";
+        btnXuatExcel.Click += btnXuatExcel_Click;
         // pnlLoc
         pnlLoc.Controls.Add(lblTuNgay);
         pnlLoc.Controls.Add(dtpTuNgay);
@@ -81,6 +91,7 @@ partial class UcDoanhThu
         pnlLoc.Controls.Add(dtpDenNgay);
         pnlLoc.Controls.Add(btnXem);
         pnlLoc.Controls.Add(btnBoLoc);
+        pnlLoc.Controls.Add(btnXuatExcel);
         pnlLoc.AutoSize = true;
         pnlLoc.Dock = DockStyle.Top;
         pnlLoc.Padding = new Padding(0, 2, 0, 4);

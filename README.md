@@ -56,7 +56,7 @@ Mỗi chức năng có một tệp riêng ở từng tầng:
 |---|---|---|---|
 | Phim | UcPhim.cs | PhimService.cs | PhimDal.cs |
 | Lịch chiếu | UcLichChieu.cs | LichChieuService.cs | LichChieuDal.cs |
-| Doanh thu | UcDoanhThu.cs | DoanhThuService.cs | DoanhThuDal.cs |
+| Doanh thu | UcDoanhThu.cs | DoanhThuService.cs, XuatExcel.cs | DoanhThuDal.cs |
 | Phòng và ghế | UcPhong.cs, FrmSoDoGhe.cs | PhongService.cs | PhongDal.cs |
 | Đặt vé, bán vé | FrmQuayVe.cs | QuayVeService.cs | QuayVeDal.cs |
 
@@ -73,6 +73,8 @@ Ví dụ khi xếp suất: `UcLichChieu.btnLuu_Click` → `RapService.LuuSuatAsy
 5. Chọn suất khác trong cùng phòng. A1 có thể bán nếu suất đó vẫn còn trống.
 
 Quy ước cho bản thử: mỗi lần giao dịch xử lý một ghế. Nhân viên nhập giá lúc đặt hoặc bán trực tiếp; 70.000 đồng là giá gợi ý có thể sửa. Nhân viên hủy thủ công vé đang đặt. Khi suất bắt đầu, quầy ngừng nhận đặt và bán. Các vé đang đặt chưa thanh toán không tạo doanh thu.
+
+Tab **Doanh thu theo phim** lọc được theo ngày thu tiền. Nút **Xuất Excel** lưu đúng khoảng ngày đang chọn ra tệp .xlsx (thư viện ClosedXML, máy không cần cài Excel).
 
 ## Đọc code theo yêu cầu của cô
 

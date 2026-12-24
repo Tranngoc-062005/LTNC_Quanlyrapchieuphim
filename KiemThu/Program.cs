@@ -119,6 +119,25 @@ try
     Kiem(await ThuTuDen(homNay.AddDays(-1), homNay.AddDays(1)) == 210000 && await ThuTuDen(null, homNay.AddDays(-2)) == 0
         && await ThuTuDen(homNay.AddDays(2), null) == 0, "Doanh thu lọc theo khoảng ngày.");
     Kiem(await BiChanAsync(() => dichVu.LayDoanhThuAsync(homNay, homNay.AddDays(-1))) != null, "Chặn khoảng ngày ngược.");
+
+    // Xuất Excel rồi đọc lại tệp để đối chiếu dòng Tổng.
+    string tepBaoCao = Path.Combine(Path.GetTempPath(), $"DoanhThu_{Guid.NewGuid():N}.xlsx");
+    try
+    {
+        await dichVu.XuatDoanhThuAsync(tepBaoCao);
+        using (var tep = new ClosedXML.Excel.XLWorkbook(tepBaoCao))
+        {
+            var dongTong = tep.Worksheet(1).LastRowUsed()!;
+            Kiem(dongTong.Cell(1).GetString() == "Tổng" && dongTong.Cell(2).GetValue<int>() == 3
+                && dongTong.Cell(3).GetValue<long>() == 210000, "Tệp Excel có đúng tổng vé và tổng tiền.");
+        }
+        using (File.Open(tepBaoCao, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            Kiem(!await ThuAsync(() => dichVu.XuatDoanhThuAsync(tepBaoCao)), "Tệp đang mở thì báo lỗi rõ ràng.");
+    }
+    finally
+    {
+        File.Delete(tepBaoCao);
+    }
 }
 finally
 {
