@@ -1,12 +1,12 @@
 ﻿**********************
 Windows PowerShell transcript start
-Start time: 20261224134100
+Start time: 20261224135727
 Username: runnervm8z2it\runneradmin
 RunAs User: runnervm8z2it\runneradmin
 Configuration Name: 
 Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
-Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\cef8b21b-52ac-4f86-be15-eb0fd2396df9.ps1'
-Process ID: 1152
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\3571e91e-0ea4-46c1-ac15-afa782e9ea91.ps1'
+Process ID: 9564
 PSVersion: 5.1.26100.34029
 PSEdition: Desktop
 PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.34029
@@ -35,6 +35,10 @@ anh 08-UcDoanhThu 1600x900
 anh 09-UcPhong 1600x900
 anh 10-FrmQuayVe 1600x900
 anh 11-FrmQuayVe 1600x900
+PS>TerminatingError(): "Value does not fall within the expected range."
+RapChieuPhim.Business\XuLyChuoi.cs Value does not fall within the expected range.
+anh 13-DoanhThuService 1600x900
+anh 14-KiemTraDuLieu 1600x900
 
 anh 30-cay-1 1600x900
 anh 31-cay-2 1600x900
@@ -42,5 +46,5 @@ anh 20-designer-UcPhim 1600x900
 anh 20-designer-FrmChinh 1600x900
 **********************
 Windows PowerShell transcript end
-End time: 20261224134808
+End time: 20261224140444
 **********************
