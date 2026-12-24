@@ -42,7 +42,7 @@ public sealed class BanVe : Migration
     internal static void BuildModelV2(ModelBuilder modelBuilder)
     {
         MoHinhKhoiTao.Build(modelBuilder);
-        modelBuilder.Entity("RapChieuPhim.DAL.Entities.Ve", b =>
+        modelBuilder.Entity("RapChieuPhim.Entities.Ve", b =>
         {
             var id = b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int");
             SqlServerPropertyBuilderExtensions.UseIdentityColumn(id);
@@ -54,17 +54,17 @@ public sealed class BanVe : Migration
             b.HasIndex("GheId");
             b.HasIndex("SuatChieuId", "GheId").IsUnique();
             b.ToTable("Ve", t => t.HasCheckConstraint("CK_Ve_GiaVe", "[GiaVe] > 0"));
-            b.HasOne("RapChieuPhim.DAL.Entities.SuatChieu", null).WithMany().HasForeignKey("SuatChieuId").OnDelete(DeleteBehavior.Restrict).IsRequired();
-            b.HasOne("RapChieuPhim.DAL.Entities.Ghe", null).WithMany().HasForeignKey("GheId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+            b.HasOne("RapChieuPhim.Entities.SuatChieu", null).WithMany().HasForeignKey("SuatChieuId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+            b.HasOne("RapChieuPhim.Entities.Ghe", null).WithMany().HasForeignKey("GheId").OnDelete(DeleteBehavior.Restrict).IsRequired();
         });
-        modelBuilder.Entity("RapChieuPhim.DAL.Entities.ThanhToan", b =>
+        modelBuilder.Entity("RapChieuPhim.Entities.ThanhToan", b =>
         {
             b.Property<int>("VeId").ValueGeneratedNever().HasColumnType("int");
             b.Property<DateTime>("LucThu").HasColumnType("datetime2");
             b.HasKey("VeId");
             b.ToTable("ThanhToan");
-            b.HasOne("RapChieuPhim.DAL.Entities.Ve", null).WithOne()
-                .HasForeignKey("RapChieuPhim.DAL.Entities.ThanhToan", "VeId").OnDelete(DeleteBehavior.Restrict).IsRequired();
+            b.HasOne("RapChieuPhim.Entities.Ve", null).WithOne()
+                .HasForeignKey("RapChieuPhim.Entities.ThanhToan", "VeId").OnDelete(DeleteBehavior.Restrict).IsRequired();
         });
     }
 }

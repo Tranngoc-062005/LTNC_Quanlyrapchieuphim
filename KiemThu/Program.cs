@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
 using RapChieuPhim.Business;
 using RapChieuPhim.DAL;
+using RapChieuPhim.Entities;
 
 // Chỉ tạo và dọn CSDL mới mang tên ngẫu nhiên dành riêng cho lượt kiểm thử này.
 var chuoi = new SqlConnectionStringBuilder
@@ -72,6 +73,71 @@ try
     var cuoi = await Tong();
     Kiem(haiQuay.Count(ok => ok) == 1 && cuoi.SoVe == 3 && cuoi.DoanhThu == 210000,
         "Hai quầy tranh một ghế chỉ tạo một khoản thu.");
+
+    // Phim: tìm kiếm và Data Annotations.
+    await dichVu.LuuPhimAsync(null, "Chuyến tàu đêm", 100);
+    Kiem((await dichVu.LayPhimAsync("tàu")).Single().TenPhim == "Chuyến tàu đêm"
+        && (await dichVu.LayPhimAsync("khong co")).Count == 0, "Tìm phim theo một phần tên.");
+    Kiem(await BiChanAsync(() => dichVu.LuuPhimAsync(null, "   ", 90)) == "Phải nhập tên phim.",
+        "Data Annotations chặn phim không có tên.");
+    var phim2 = (await dichVu.LayPhimAsync("tàu")).Single();
+
+    // Lịch chiếu: quá khứ, lọc, sửa, xóa.
+    Kiem(!await ThuAsync(() => dichVu.XepSuatAsync(phim.Id, phong.Id, DateTime.Now.AddMinutes(-5))),
+        "Chặn xếp suất ở quá khứ.");
+    var ngaySau = ngay.AddDays(1);
+    await dichVu.XepSuatAsync(phim2.Id, phong.Id, ngaySau);
+    var s3 = (await dichVu.LayLichAsync(ngaySau)).Single();
+    Kiem((await dichVu.LayLichAsync(ngay)).Count == 2 && (await dichVu.LayLichAsync(null, "tàu")).Single().Id == s3.Id
+        && (await dichVu.LayLichAsync(ngay, "tàu")).Count == 0, "Lọc lịch theo ngày và tên phim.");
+    await dichVu.SuaSuatAsync(s3.Id, phim2.Id, phong.Id, ngaySau.AddMinutes(30));
+    s3 = (await dichVu.LayLichAsync(ngaySau)).Single();
+    Kiem(s3.BatDau == ngaySau.AddMinutes(30) && s3.KetThuc == ngaySau.AddMinutes(130),
+        "Sửa giờ chồng lên chính suất đó và tính lại giờ kết thúc.");
+    Kiem(!await ThuAsync(() => dichVu.SuaSuatAsync(s3.Id, phim2.Id, phong.Id, ngay)), "Sửa sang giờ trùng suất khác bị chặn.");
+    Kiem(!await ThuAsync(() => dichVu.SuaSuatAsync(s1, phim.Id, phong.Id, ngay.AddDays(5)))
+        && !await ThuAsync(() => dichVu.XoaSuatAsync(s1)), "Suất đã có vé không sửa, không xóa được.");
+    await dichVu.XoaSuatAsync(s3.Id);
+    Kiem((await dichVu.LayLichAsync()).Count == 2, "Xóa suất chưa có vé.");
+
+    // Phòng và ghế: tìm, đổi tên, xóa cùng ghế.
+    await dichVu.TaoPhongAsync("P2", 2, 10);
+    var p2 = (await dichVu.LayPhongAsync("P2")).Single();
+    Kiem((await dichVu.LayGheAsync(p2.Id)).Select(g => g.KyHieu).Take(10).Last() == "A10", "Ghế A10 xếp sau A9.");
+    Kiem(!await ThuAsync(() => dichVu.DoiTenPhongAsync(p2.Id, "P1")), "Đổi sang tên phòng đã có bị chặn.");
+    await dichVu.DoiTenPhongAsync(p2.Id, "Phòng VIP");
+    Kiem((await dichVu.LayPhongAsync("vip")).Single().Id == p2.Id, "Đổi tên rồi tìm lại phòng.");
+    await dichVu.XoaPhongAsync(p2.Id);
+    Kiem((await dichVu.LayPhongAsync()).Count == 1 && (await dichVu.LayGheAsync(p2.Id)).Count == 0,
+        "Xóa phòng kèm toàn bộ ghế.");
+    Kiem(!await ThuAsync(() => dichVu.XoaPhongAsync(phong.Id)) && (await dichVu.LayGheAsync(phong.Id)).Count == 6,
+        "Phòng đã có suất thì giữ nguyên phòng và ghế.");
+
+    // Doanh thu theo khoảng ngày thu tiền.
+    async Task<long> ThuTuDen(DateTime? tu, DateTime? den) => (await dichVu.LayDoanhThuAsync(tu, den)).Sum(d => d.DoanhThu);
+    var homNay = DateTime.Today;
+    Kiem(await ThuTuDen(homNay.AddDays(-1), homNay.AddDays(1)) == 210000 && await ThuTuDen(null, homNay.AddDays(-2)) == 0
+        && await ThuTuDen(homNay.AddDays(2), null) == 0, "Doanh thu lọc theo khoảng ngày.");
+    Kiem(await BiChanAsync(() => dichVu.LayDoanhThuAsync(homNay, homNay.AddDays(-1))) != null, "Chặn khoảng ngày ngược.");
+
+    // Xuất Excel rồi đọc lại tệp để đối chiếu dòng Tổng.
+    string tepBaoCao = Path.Combine(Path.GetTempPath(), $"DoanhThu_{Guid.NewGuid():N}.xlsx");
+    try
+    {
+        await dichVu.XuatDoanhThuAsync(tepBaoCao);
+        using (var tep = new ClosedXML.Excel.XLWorkbook(tepBaoCao))
+        {
+            var dongTong = tep.Worksheet(1).LastRowUsed()!;
+            Kiem(dongTong.Cell(1).GetString() == "Tổng" && dongTong.Cell(2).GetValue<int>() == 3
+                && dongTong.Cell(3).GetValue<long>() == 210000, "Tệp Excel có đúng tổng vé và tổng tiền.");
+        }
+        using (File.Open(tepBaoCao, FileMode.Open, FileAccess.ReadWrite, FileShare.None))
+            Kiem(!await ThuAsync(() => dichVu.XuatDoanhThuAsync(tepBaoCao)), "Tệp đang mở thì báo lỗi rõ ràng.");
+    }
+    finally
+    {
+        File.Delete(tepBaoCao);
+    }
 }
 finally
 {
@@ -83,6 +149,12 @@ static async Task<bool> ThuAsync(Func<Task> lenh)
     try { await lenh(); return true; }
     catch (InvalidOperationException ex) when (ex.GetType() == typeof(InvalidOperationException)) { return false; }
     catch (Exception ex) when (ex.GetBaseException() is SqlException { Number: 1205 or 2601 or 2627 }) { return false; }
+}
+
+static async Task<string?> BiChanAsync(Func<Task> lenh)
+{
+    try { await lenh(); return null; }
+    catch (ArgumentException ex) { return ex.Message; }
 }
 
 static void Kiem(bool dung, string noiDung)

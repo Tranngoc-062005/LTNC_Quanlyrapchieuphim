@@ -1,4 +1,4 @@
-﻿namespace RapChieuPhim.DAL.Entities;
+﻿namespace RapChieuPhim.Entities;
 
 public class Ghe
 {

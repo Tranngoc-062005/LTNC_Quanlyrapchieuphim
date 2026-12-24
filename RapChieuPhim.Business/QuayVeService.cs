@@ -1,5 +1,4 @@
-using RapChieuPhim.DAL;
-using RapChieuPhim.DAL.Entities;
+using RapChieuPhim.Entities;
 
 namespace RapChieuPhim.Business;
 
@@ -11,12 +10,6 @@ public sealed partial class RapService
     {
         using var dal = moDal();
         return await dal.LayGheTheoSuatAsync(suatId);
-    }
-
-    public async Task<List<DongDoanhThu>> LayDoanhThuAsync()
-    {
-        using var dal = moDal();
-        return await dal.LayDoanhThuAsync();
     }
 
     public async Task GhiNhanVeAsync(int suatId, int gheId, int? veDangHien,
@@ -49,9 +42,8 @@ public sealed partial class RapService
                 tenKhach = tenKhach.Trim();
                 if (thaoTac == ThaoTacVe.Dat && tenKhach.Length == 0)
                     throw new ArgumentException("Nhập tên khách để giữ ghế.");
-                if (tenKhach.Length > 100 || giaVe < 1 || giaVe > 10000000)
-                    throw new ArgumentException("Tên khách tối đa 100 ký tự. Giá vé từ 1 đến 10.000.000 đồng.");
                 ve = new Ve { SuatChieuId = suatId, GheId = gheId, GiaVe = giaVe, TenKhach = tenKhach };
+                KiemTraDuLieu.BaoDamHopLe(ve);
                 await dal.ThemVeAsync(ve);
             }
             else if (thaoTac == ThaoTacVe.Dat)

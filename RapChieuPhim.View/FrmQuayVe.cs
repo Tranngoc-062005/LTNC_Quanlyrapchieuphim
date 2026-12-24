@@ -1,6 +1,6 @@
 using Microsoft.Data.SqlClient;
 using RapChieuPhim.Business;
-using RapChieuPhim.DAL;
+using RapChieuPhim.Entities;
 
 namespace RapChieuPhim.View;
 
@@ -20,6 +20,8 @@ internal sealed class FrmQuayVe : Form
     private readonly Button huy = new() { Text = "Hủy đặt", AutoSize = true };
     private readonly Button tai = new() { Text = "Tải lại ghế", AutoSize = true };
     private readonly Label thongBao = new() { Dock = DockStyle.Bottom, Height = 35, TextAlign = ContentAlignment.MiddleLeft };
+    private readonly TextBox tim = new() { Width = 165, MaxLength = 100, PlaceholderText = "Tên khách, ghế, trạng thái" };
+    private List<DongGhe> tatCaGhe = new();
     private bool dangXuLy;
     private DongGhe? GheChon => bang.CurrentRow?.DataBoundItem as DongGhe;
 
@@ -42,6 +44,8 @@ internal sealed class FrmQuayVe : Form
         nhap.Controls.Add(gia);
         var nut = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 44 };
         nut.Controls.AddRange(new Control[] { dat, ban, huy, tai });
+        nut.Controls.Add(new Label { Text = "Tìm vé", AutoSize = true, Padding = new Padding(12, 5, 0, 0) });
+        nut.Controls.Add(tim);
         bang.Dock = DockStyle.Fill;
         bang.AutoGenerateColumns = false;
         bang.ReadOnly = true;
@@ -49,6 +53,7 @@ internal sealed class FrmQuayVe : Form
         bang.AllowUserToDeleteRows = false;
         bang.MultiSelect = false;
         bang.RowHeadersVisible = false;
+        bang.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         bang.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         bang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
         ThemCot("KyHieu", "Ghế");
@@ -61,6 +66,7 @@ internal sealed class FrmQuayVe : Form
         dat.Click += async (_, _) => await CapNhatAsync(ThaoTacVe.Dat);
         ban.Click += async (_, _) => await CapNhatAsync(ThaoTacVe.Ban);
         huy.Click += async (_, _) => await CapNhatAsync(ThaoTacVe.HuyDat);
+        tim.TextChanged += (_, _) => HienDanhSach(GheChon?.GheId);
         bang.SelectionChanged += (_, _) => HienThiGhe();
         HienThiGhe();
     }
@@ -70,6 +76,20 @@ internal sealed class FrmQuayVe : Form
         var cot = new DataGridViewTextBoxColumn { DataPropertyName = thuocTinh, HeaderText = nhan };
         cot.DefaultCellStyle.Format = dinhDang;
         bang.Columns.Add(cot);
+    }
+
+    // Lọc trên danh sách đã tải, nên gõ tới đâu lọc tới đó mà không truy vấn lại CSDL.
+    private void HienDanhSach(int? gheId)
+    {
+        string tuKhoa = tim.Text.Trim();
+        bang.DataSource = tatCaGhe.Where(g => tuKhoa.Length == 0
+            || g.KyHieu.Equals(tuKhoa, StringComparison.CurrentCultureIgnoreCase)
+            || g.TenKhach.Contains(tuKhoa, StringComparison.CurrentCultureIgnoreCase)
+            || g.TrangThai.Contains(tuKhoa, StringComparison.CurrentCultureIgnoreCase)).ToList();
+        foreach (DataGridViewRow dong in bang.Rows)
+            if (dong.DataBoundItem is DongGhe item && item.GheId == gheId)
+                bang.CurrentCell = dong.Cells[0];
+        HienThiGhe();
     }
 
     private void HienThiGhe()
@@ -101,7 +121,7 @@ internal sealed class FrmQuayVe : Form
                 return;
         }
         dangXuLy = true;
-        tai.Enabled = bang.Enabled = dat.Enabled = ban.Enabled = huy.Enabled = ten.Enabled = gia.Enabled = false;
+        tai.Enabled = bang.Enabled = dat.Enabled = ban.Enabled = huy.Enabled = ten.Enabled = gia.Enabled = tim.Enabled = false;
         string ketQua = "";
         try
         {
@@ -125,15 +145,16 @@ internal sealed class FrmQuayVe : Form
         {
             var ds = await dichVu.LayGheTheoSuatAsync(suat.Id);
             if (IsDisposed) return;
-            bang.DataSource = ds;
-            foreach (DataGridViewRow dong in bang.Rows)
-                if (dong.DataBoundItem is DongGhe item && item.GheId == ghe?.GheId)
-                    bang.CurrentCell = dong.Cells[0];
-            thongBao.Text = ketQua.Length > 0 ? ketQua : $"Đã tải {ds.Count} ghế.";
+            tatCaGhe = ds;
+            HienDanhSach(ghe?.GheId);
+            thongBao.Text = ketQua.Length > 0 ? ketQua : $"{ds.Count} ghế: "
+                + $"{ds.Count(g => g.VeId == null)} trống, {ds.Count(g => g.VeId != null && !g.DaBan)} đã đặt, "
+                + $"{ds.Count(g => g.DaBan)} đã bán.";
         }
         catch (Exception ex)
         {
             if (IsDisposed) return;
+            tatCaGhe = new();
             bang.DataSource = null;
             thongBao.Text = ketQua + " Hãy tải lại ghế.";
             MessageBox.Show(this, ex.GetBaseException().Message, "Tải danh sách ghế");
@@ -143,7 +164,7 @@ internal sealed class FrmQuayVe : Form
             dangXuLy = false;
             if (!IsDisposed)
             {
-                tai.Enabled = bang.Enabled = true;
+                tai.Enabled = bang.Enabled = tim.Enabled = true;
                 HienThiGhe();
             }
         }
