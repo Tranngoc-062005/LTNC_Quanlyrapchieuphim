@@ -67,7 +67,8 @@ internal sealed class FrmQuayVe : Form
         ban.Click += async (_, _) => await CapNhatAsync(ThaoTacVe.Ban);
         huy.Click += async (_, _) => await CapNhatAsync(ThaoTacVe.HuyDat);
         tim.TextChanged += (_, _) => HienDanhSach(GheChon?.GheId);
-        bang.SelectionChanged += (_, _) => HienThiGhe();
+        // SelectionChanged có thể chạy khi CurrentRow còn là dòng cũ, nên dùng CurrentCellChanged.
+        bang.CurrentCellChanged += (_, _) => HienThiGhe();
         HienThiGhe();
     }
 
