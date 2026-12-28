@@ -39,13 +39,10 @@ try { $dte.ExecuteCommand('View.SolutionExplorer') } catch { "se $_" }
 Start-Sleep 3
 $k=0
 $ds = @(
- @('RapChieuPhim.Entities\Phim.cs','using System',0), @('RapChieuPhim.DAL\PhimDal.cs','using Micro',0),
- @('RapChieuPhim.Business\QuayVeService.cs','public async Task GhiNhanVeAsync',2), @('RapChieuPhim.Business\QuayVeService.cs','if (thaoTac == ThaoTacVe.HuyDat)',1),
- @('RapChieuPhim.View\Program.cs','var services',1), @('RapChieuPhim.View\UcPhim.cs','private void btnSua_Click',1),
- @('RapChieuPhim.View\UcLichChieu.cs','private void btnSua_Click',1), @('RapChieuPhim.View\UcDoanhThu.cs','protected override async Task TaiDuLieuAsync',1),
- @('RapChieuPhim.View\UcPhong.cs','private async void btnLuu_Click',1), @('RapChieuPhim.View\FrmQuayVe.cs','private void HienThiGhe()',1),
- @('RapChieuPhim.View\FrmQuayVe.cs','if (thaoTac == ThaoTacVe.Ban ||',1),
- @('RapChieuPhim.Business\XuLyChuoi.cs','namespace',0), @('RapChieuPhim.Business\DoanhThuService.cs','public async Task<List<DongDoanhThu>>',1), @('RapChieuPhim.Business\KiemTraDuLieu.cs','internal static class',2))
+ @('RapChieuPhim.View\FrmQuayVe.cs','// Gắn sự kiện',1), @('RapChieuPhim.View\FrmQuayVe.cs','private async Task CapNhatAsync',1),
+ @('RapChieuPhim.Business\QuayVeService.cs','public async Task GhiNhanVeAsync',2), @('RapChieuPhim.Business\QuayVeService.cs','// Bước 3',1),
+ @('RapChieuPhim.DAL\QuayVeDal.cs','// Thêm vé',1), @('RapChieuPhim.View\Program.cs','// Đăng ký dịch vụ',1),
+ @('RapChieuPhim.View\UcPhong.cs','public partial class UcPhong',2), @('RapChieuPhim.DAL\RapDal.cs','using',0))
 function Mo($d) {
   $w=$dte.ItemOperations.OpenFile("$src\$($d[0])",'{7651A703-06E5-11D1-8EBD-00A0C90F26EA}'); $w.Activate(); Start-Sleep 4
   $dong=1; $i=0; foreach($l in [IO.File]::ReadAllLines("$src\$($d[0])")) { $i++; if($l.Contains($d[1])) { $dong=$i; break } }
@@ -55,11 +52,6 @@ function Mo($d) {
 foreach($d in $ds) { $k++
   try { Mo $d; if($k -eq 1){ Start-Sleep 20; [Chuot]::Bam(1575,161); Start-Sleep 2 }; [Chuot]::SetCursorPos(900,890) | Out-Null; Start-Sleep 7
     Anh ('{0:00}-{1}' -f $k,[IO.Path]::GetFileNameWithoutExtension($d[0])) } catch { "$($d[0]) $_" } }
-try { Set-DisplayResolution -Width 1920 -Height 1080 -Force } catch {}
-Start-Sleep 5
-Mo $ds[2]; Start-Sleep 6; Anh '30-cay-1'
-Mo @('RapChieuPhim.View\UcQuanLy.cs','namespace',0); Start-Sleep 6; Anh '31-cay-2'
-foreach($f in 'UcPhim','FrmChinh') { try { $w=$dte.ItemOperations.OpenFile("$src\RapChieuPhim.View\$f.cs",'{7651A702-06E5-11D1-8EBD-00A0C90F26EA}'); $w.Activate(); Start-Sleep 45; Anh "20-designer-$f" } catch { "designer $f $_" } }
 try { $dte.Quit() } catch {}
 Stop-Transcript
 exit 0
