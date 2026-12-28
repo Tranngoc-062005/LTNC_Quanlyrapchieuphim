@@ -1,12 +1,12 @@
 ﻿**********************
 Windows PowerShell transcript start
-Start time: 20261224140607
+Start time: 20261228200940
 Username: runnervm8z2it\runneradmin
 RunAs User: runnervm8z2it\runneradmin
 Configuration Name: 
 Machine: runnervm8z2it (Microsoft Windows NT 10.0.26100.0)
-Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\14c164b3-760f-4ed2-a157-144974c0746e.ps1'
-Process ID: 6640
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.EXE -command . 'D:\a\_temp\40816f74-4fa7-4f91-b096-eee4c69ff118.ps1'
+Process ID: 7008
 PSVersion: 5.1.26100.34029
 PSEdition: Desktop
 PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.34029
@@ -24,26 +24,15 @@ Microsoft Visual Studio 18.0 Enterprise
 anh 00-mo 1600x900
 out Missing parameter does not have a default value.
 Parameter name: parameters
-anh 01-Phim 1600x900
-anh 02-PhimDal 1600x900
+anh 01-FrmQuayVe 1600x900
+anh 02-FrmQuayVe 1600x900
 anh 03-QuayVeService 1600x900
 anh 04-QuayVeService 1600x900
-anh 05-Program 1600x900
-anh 06-UcPhim 1600x900
-anh 07-UcLichChieu 1600x900
-anh 08-UcDoanhThu 1600x900
-anh 09-UcPhong 1600x900
-anh 10-FrmQuayVe 1600x900
-anh 11-FrmQuayVe 1600x900
-anh 12-XuLyChuoi 1600x900
-anh 13-DoanhThuService 1600x900
-anh 14-KiemTraDuLieu 1600x900
-
-anh 30-cay-1 1600x900
-anh 31-cay-2 1600x900
-anh 20-designer-UcPhim 1600x900
-anh 20-designer-FrmChinh 1600x900
+anh 05-QuayVeDal 1600x900
+anh 06-Program 1600x900
+anh 07-UcPhong 1600x900
+anh 08-RapDal 1600x900
 **********************
 Windows PowerShell transcript end
-End time: 20261224141411
+End time: 20261228201412
 **********************
